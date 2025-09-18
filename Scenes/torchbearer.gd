@@ -64,7 +64,9 @@ func _physics_process(delta: float) -> void:
 			$Area2D.set_deferred("position", collision_shape_2d.position)
 			$AnimatedSprite2D.position = collision_shape_2d.position + Vector2(0,-5)
 			
-		
+			
+			
+			
 		
 	can_transform = overlapping_bodies_count == 0
 	move_and_slide()

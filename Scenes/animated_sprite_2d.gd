@@ -16,7 +16,7 @@ func trigger_animation(velocity: Vector2, direction: int):
 			play("small_jump")
 		jump = true
 	elif not get_parent().is_on_floor() and velocity.y > 0:
-		if animation != "big_air_up" || animation != "small_air_up":
+		if animation != "big_air_up" or animation != "small_air_up":
 			if Global.is_big:
 				play("big_air_up")
 			else:
