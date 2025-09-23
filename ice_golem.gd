@@ -1,0 +1,67 @@
+extends CharacterBody2D
+
+class_name IceGolem
+
+var speed := 15
+var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
+var qtt_hits := 0
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var player = get_node("/root/Main/Torchbearer")
+
+func _ready() -> void:
+	animated_sprite_2d.play("walk")
+
+func _physics_process(delta: float) -> void:
+	var direction = sign(player.position.x - position.x)
+	print(direction)
+	
+	if direction != 0:
+		scale.x = direction
+	
+	if not is_on_floor():
+		velocity.y += gravity * delta
+	
+	if is_on_floor():
+		velocity.y = 0
+	
+	if qtt_hits < 10 and animated_sprite_2d.animation != "attack_1":
+		velocity.x = speed * direction
+		print(velocity.x)
+	else:
+		velocity.x = 0
+		
+	if animated_sprite_2d.animation == "attack_1" and animated_sprite_2d.frame == 6:
+		$Area2D2/CollisionShape2D.disabled = false
+	elif animated_sprite_2d.animation == "attack_1" and animated_sprite_2d.frame == 9:
+		$Area2D2/CollisionShape2D.disabled = true
+	
+	move_and_slide()
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body is RigidBody2D:
+		qtt_hits += 1
+		if qtt_hits == 10:
+			$HitTimer.stop()
+			$CollisionShape2D.disabled = true
+			$Area2D/CollisionShape2D.disabled = true
+			$Area2D2/CollisionShape2D.disabled = true
+			animated_sprite_2d.stop()
+			animated_sprite_2d.play("death")
+
+
+func _on_hit_timer_timeout() -> void:
+	animated_sprite_2d.play("attack_1")
+
+
+func _on_animated_sprite_2d_animation_finished() -> void:
+	if animated_sprite_2d.animation == "attack_1":
+		animated_sprite_2d.play("walk")
+	
+	if animated_sprite_2d.animation == "death":
+		queue_free()
+
+
+func _on_area_2d_2_body_entered(body: Node2D) -> void:
+	if body is CharacterBody2D:
+		pass
