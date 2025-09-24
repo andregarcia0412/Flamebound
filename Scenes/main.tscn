@@ -1706,7 +1706,7 @@ tile_map_data = PackedByteArray("AADy/w0AAAAAAAYAAGDy/wwAAAABAAYAAGDz/w0AAAACAAs
 tile_set = SubResource("TileSet_gt3je")
 
 [node name="Torchbearer" parent="." instance=ExtResource("1_jjgbg")]
-position = Vector2(5446, 1132)
+position = Vector2(5398, 1125)
 
 [node name="Camera2D" type="Camera2D" parent="Torchbearer"]
 zoom = Vector2(2, 2)

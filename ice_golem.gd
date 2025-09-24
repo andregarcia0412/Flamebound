@@ -4,7 +4,7 @@ class_name IceGolem
 
 var speed := 15
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
-var qtt_hits := 0
+var health := 10
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var player = get_node("/root/Main/Torchbearer")
 var direction := -1
@@ -31,7 +31,7 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		velocity.y = 0
 	
-	if qtt_hits < 10 and animated_sprite_2d.animation != "attack_1":
+	if health <= 0 and animated_sprite_2d.animation != "attack_1":
 		velocity.x = speed * direction
 	else:
 		velocity.x = 0
@@ -46,8 +46,9 @@ func _physics_process(delta: float) -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body is RigidBody2D:
-		qtt_hits += 1
-		if qtt_hits == 10:
+		health -= 1
+		$ProgressBar.value = health
+		if health == 0:
 			$HitTimer.stop()
 			$CollisionShape2D.disabled = true
 			$Area2D/CollisionShape2D.disabled = true
