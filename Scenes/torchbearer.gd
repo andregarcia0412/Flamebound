@@ -15,11 +15,18 @@ var transforming := false
 var can_transform := false
 var overlapping_bodies_count := 0
 @onready var area_2d: Area2D = $Area2D
+var is_appearing := true
 
 func _ready() -> void:
 	initial_collision_position = collision_shape_2d.position
+	$AnimatedSprite2D.play("appear")
+	can_transform = false
 
 func _physics_process(delta: float) -> void:
+	if is_appearing:
+		velocity.x = 0
+		speed = 0
+	
 	if not is_on_floor():
 		velocity.y += gravity * delta
 		
@@ -40,7 +47,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed * delta)
 		
-	if not transforming:
+	if not transforming and not is_appearing:
 		$AnimatedSprite2D.trigger_animation(velocity, direction)
 	
 	if Input.is_action_just_pressed("small-big") and can_transform:
@@ -67,8 +74,8 @@ func _physics_process(delta: float) -> void:
 			
 			
 			
-		
-	can_transform = overlapping_bodies_count == 0
+	if not is_appearing:
+		can_transform = overlapping_bodies_count == 0
 	move_and_slide()
 
 
@@ -77,6 +84,12 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 		transforming = false
 		if not Global.is_big:
 			$AnimatedSprite2D.position = collision_shape_2d.position + Vector2(0,-2)
+	if $AnimatedSprite2D.animation == "appear":
+		is_appearing = false
+		speed = 200
+		can_transform = true
+	if $AnimatedSprite2D.animation == "death":
+		get_tree().reload_current_scene()
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
@@ -87,3 +100,14 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	if body is StaticBody2D or body.name == "Collision_Walls":
 		overlapping_bodies_count -= 1
+
+
+func _on_ice_golem_hit_player() -> void:
+	on_player_death()
+	
+func on_player_death():
+	is_appearing = true
+	$AnimatedSprite2D.play("death")
+	velocity.x = 0
+	speed = 0
+	

@@ -1706,7 +1706,7 @@ tile_map_data = PackedByteArray("AADy/w0AAAAAAAYAAGDy/wwAAAABAAYAAGDz/w0AAAACAAs
 tile_set = SubResource("TileSet_gt3je")
 
 [node name="Torchbearer" parent="." instance=ExtResource("1_jjgbg")]
-position = Vector2(5398, 1125)
+position = Vector2(-32, -3)
 
 [node name="Camera2D" type="Camera2D" parent="Torchbearer"]
 zoom = Vector2(2, 2)
@@ -1734,3 +1734,4 @@ position = Vector2(5568, 1107)
 [connection signal="on_player_jump" from="Torchbearer" to="Effects" method="_on_torchbearer_on_player_jump"]
 [connection signal="animation_finished" from="Effects" to="Effects" method="_on_animation_finished"]
 [connection signal="timeout" from="Shoot_timer" to="." method="_on_shoot_timer_timeout"]
+[connection signal="hit_player" from="IceGolem" to="Torchbearer" method="_on_ice_golem_hit_player"]

@@ -8,6 +8,9 @@ func _ready() -> void:
 	$CanvasModulate.visible = true
 	
 func _process(delta: float) -> void:
+		if $Torchbearer/AnimatedSprite2D.animation == "appear" or $Torchbearer/AnimatedSprite2D.animation == "death":
+			can_shoot = false
+	
 		if Input.is_action_just_pressed("shoot"):
 			if can_shoot:
 				can_shoot = false

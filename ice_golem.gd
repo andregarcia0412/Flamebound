@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 class_name IceGolem
+signal hit_player
 
 var speed := 15
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
@@ -10,12 +11,14 @@ var health := 10
 var direction := -1
 @onready var area_2d_2: Area2D = $Area2D2
 @onready var collision_shape_2d: CollisionShape2D = $Area2D2/CollisionShape2D
+var can_change_direction := true
 
 func _ready() -> void:
 	animated_sprite_2d.play("walk")
 
 func _physics_process(delta: float) -> void:
-	direction = sign(player.position.x - position.x)
+	if can_change_direction:
+		direction = sign(player.position.x - position.x)
 		
 	if direction > 0:
 		animated_sprite_2d.flip_h = true
@@ -31,7 +34,7 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		velocity.y = 0
 	
-	if health <= 0 and animated_sprite_2d.animation != "attack_1":
+	if health > 0 and animated_sprite_2d.animation != "attack_1":
 		velocity.x = speed * direction
 	else:
 		velocity.x = 0
@@ -50,11 +53,11 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		$ProgressBar.value = health
 		if health == 0:
 			$HitTimer.stop()
-			$CollisionShape2D.disabled = true
-			$Area2D/CollisionShape2D.disabled = true
-			collision_shape_2d.disabled = true
 			animated_sprite_2d.stop()
+			set_collision_layer_value(2, false)
+			set_collision_mask_value(1, false)
 			animated_sprite_2d.play("death")
+			can_change_direction = false
 
 
 func _on_hit_timer_timeout() -> void:
@@ -66,9 +69,9 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 		animated_sprite_2d.play("walk")
 	
 	if animated_sprite_2d.animation == "death":
-		queue_free()
+		pass
 
 
 func _on_area_2d_2_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D:
-		pass
+		emit_signal("hit_player")
