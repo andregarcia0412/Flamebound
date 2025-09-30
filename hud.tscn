@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://6ykwtmkx6ksc"]
+
+[ext_resource type="Texture2D" uid="uid://dadcdrww3nl1x" path="res://fire-platformer-game-assets-download/health.png" id="1_37p78"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_64ctp"]
+atlas = ExtResource("1_37p78")
+region = Rect2(569, 0, 174, 312)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8sq4i"]
+atlas = ExtResource("1_37p78")
+region = Rect2(395, 0, 174, 312)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_640wx"]
+atlas = ExtResource("1_37p78")
+region = Rect2(221, 0, 174, 312)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2258"]
+atlas = ExtResource("1_37p78")
+region = Rect2(47, 0, 174, 312)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1xsix"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_64ctp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8sq4i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_640wx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2258")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Hud" type="CanvasLayer"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(44, 79)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_1xsix")
