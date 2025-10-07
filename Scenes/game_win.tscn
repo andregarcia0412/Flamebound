@@ -1,0 +1,74 @@
+[gd_scene load_steps=4 format=3 uid="uid://d30pv3cmxa04d"]
+
+[ext_resource type="FontFile" uid="uid://dm3ch1vmt4ixr" path="res://Fonts/font.ttf" id="1_4coss"]
+[ext_resource type="Script" uid="uid://c6e2dvokb7etd" path="res://Scenes/game_win.gd" id="1_jupbu"]
+[ext_resource type="Texture2D" uid="uid://c8qdvghocka36" path="res://fire-platformer-game-assets-download/FireGuy/fire-guy-cheer.png" id="2_er4tp"]
+
+[node name="game_win" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jupbu")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -118.0
+offset_top = 88.0
+offset_right = 118.0
+offset_bottom = 165.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_4coss")
+theme_override_font_sizes/font_size = 72
+text = "YOU WIN"
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -135.0
+offset_top = -165.0484
+offset_right = 135.0
+offset_bottom = 165.0484
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_er4tp")
+expand_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -179.5
+offset_top = -142.0
+offset_right = 179.5
+offset_bottom = -95.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 30
+
+[node name="play_again" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_4coss")
+theme_override_font_sizes/font_size = 32
+text = "Play Again"
+
+[node name="title_screen" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_4coss")
+theme_override_font_sizes/font_size = 32
+text = "Title Screen"
+
+[connection signal="pressed" from="HBoxContainer/play_again" to="." method="_on_play_again_pressed"]
+[connection signal="pressed" from="HBoxContainer/title_screen" to="." method="_on_title_screen_pressed"]

@@ -1,0 +1,138 @@
+[gd_scene load_steps=14 format=3 uid="uid://dvfyabprajl3j"]
+
+[ext_resource type="Texture2D" uid="uid://h1i2x8lfqkhx" path="res://torch_sprites/Torch-Fire-Animated.png" id="1_8fo1c"]
+[ext_resource type="Script" uid="uid://cb1xllnkeiday" path="res://Scenes/game_over.gd" id="1_eoghk"]
+[ext_resource type="Texture2D" uid="uid://bh32ptcu1vg74" path="res://fire-platformer-game-assets-download/light.jpg" id="2_ek8ke"]
+[ext_resource type="FontFile" uid="uid://dm3ch1vmt4ixr" path="res://Fonts/font.ttf" id="3_ek8ke"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eoghk"]
+atlas = ExtResource("1_8fo1c")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_14u15"]
+atlas = ExtResource("1_8fo1c")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3ryr"]
+atlas = ExtResource("1_8fo1c")
+region = Rect2(128, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rjluv"]
+atlas = ExtResource("1_8fo1c")
+region = Rect2(192, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gjtdd"]
+atlas = ExtResource("1_8fo1c")
+region = Rect2(0, 64, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uylih"]
+atlas = ExtResource("1_8fo1c")
+region = Rect2(64, 64, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3817r"]
+atlas = ExtResource("1_8fo1c")
+region = Rect2(128, 64, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mitgx"]
+atlas = ExtResource("1_8fo1c")
+region = Rect2(192, 64, 64, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gs2es"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eoghk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_14u15")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3ryr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rjluv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gjtdd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uylih")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3817r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mitgx")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="Game_Over" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_eoghk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(576, 393)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_gs2es")
+autoplay = "default"
+frame_progress = 0.0921665
+
+[node name="PointLight2D" type="PointLight2D" parent="AnimatedSprite2D"]
+color = Color(1, 0.73333335, 0.41960785, 1)
+texture = ExtResource("2_ek8ke")
+texture_scale = 2.0
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.5
+offset_top = -23.5
+offset_right = 170.5
+offset_bottom = 23.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="try_again" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_ek8ke")
+theme_override_font_sizes/font_size = 32
+text = "Try Again"
+
+[node name="exit" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_ek8ke")
+theme_override_font_sizes/font_size = 32
+text = "Title Screen"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -162.5
+offset_top = 60.0
+offset_right = 162.5
+offset_bottom = 137.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_ek8ke")
+theme_override_font_sizes/font_size = 64
+text = "GAME OVER"
+
+[connection signal="pressed" from="VBoxContainer/try_again" to="." method="_on_try_again_pressed"]
+[connection signal="pressed" from="VBoxContainer/exit" to="." method="_on_exit_pressed"]

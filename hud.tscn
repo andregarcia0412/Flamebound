@@ -1,0 +1,62 @@
+[gd_scene load_steps=4 format=3 uid="uid://6ykwtmkx6ksc"]
+
+[ext_resource type="Texture2D" uid="uid://dtwn30reax36s" path="res://fire-platformer-game-assets-download/FireGuy/FireGuy0_IdleAlone.png" id="1_37p78"]
+[ext_resource type="FontFile" uid="uid://dm3ch1vmt4ixr" path="res://Fonts/font.ttf" id="2_64ctp"]
+[ext_resource type="Texture2D" uid="uid://ctnpjbb47856j" path="res://fire-particle.png" id="3_8sq4i"]
+
+[node name="Hud" type="CanvasLayer"]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+offset_left = 8.0
+offset_right = 154.0
+offset_bottom = 68.0
+theme_override_constants/separation = 0
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_37p78")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_64ctp")
+theme_override_font_sizes/font_size = 32
+text = "x 3"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="."]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -249.0
+offset_right = 136.0
+offset_bottom = -181.0
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer2"]
+layout_mode = 2
+texture = ExtResource("3_8sq4i")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="HBoxContainer2"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_64ctp")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 150.0
+one_shot = true
+autostart = true
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -160.0
+offset_bottom = 39.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("2_64ctp")
+theme_override_font_sizes/font_size = 32
+text = "Time: 150"

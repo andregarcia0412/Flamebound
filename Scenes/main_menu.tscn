@@ -1,0 +1,67 @@
+[gd_scene load_steps=5 format=3 uid="uid://bi75tgviftfg8"]
+
+[ext_resource type="Texture2D" uid="uid://0331g7jf73u8" path="res://FLAMEBOUND.png" id="1_28flt"]
+[ext_resource type="Script" uid="uid://dn4wk631etjri" path="res://Scenes/main_menu.gd" id="1_ce3w2"]
+[ext_resource type="FontFile" uid="uid://dm3ch1vmt4ixr" path="res://Fonts/font.ttf" id="2_48xlc"]
+[ext_resource type="Texture2D" uid="uid://ran2sej705at" path="res://FLAMEBOUND-BACKGROUND.png" id="3_1ehe0"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchor_right = 0.9990001
+anchor_bottom = 0.998
+offset_right = 0.15185547
+offset_bottom = 0.29595947
+script = ExtResource("1_ce3w2")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -227.75
+offset_right = 227.75
+offset_bottom = 325.0
+grow_horizontal = 2
+texture = ExtResource("1_28flt")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+z_index = -2
+layout_mode = 0
+offset_right = 1153.0
+offset_bottom = 648.0
+texture = ExtResource("3_1ehe0")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+z_index = 5
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -186.5
+offset_top = -23.5
+offset_right = 187.5
+offset_bottom = 303.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="ButtonPlay" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_48xlc")
+theme_override_font_sizes/font_size = 72
+text = "Play"
+
+[node name="ButtonExit" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_48xlc")
+theme_override_font_sizes/font_size = 72
+text = "Exit"
+
+[connection signal="pressed" from="VBoxContainer/ButtonPlay" to="." method="_on_button_play_pressed"]
+[connection signal="pressed" from="VBoxContainer/ButtonExit" to="." method="_on_button_exit_pressed"]
